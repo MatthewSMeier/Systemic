@@ -1,17 +1,22 @@
 export type Difficulty = "Easy" | "Medium" | "Hard";
 
+export interface ChallengeTheme {
+  primary: string;
+  primaryHover: string;
+  primaryLight: string;
+  border: string;
+  text: string;
+  gradient: string;
+}
+
+
 export interface Challenge {
   id: string;
-
   title: string;
-
   company: string;
-
-  difficulty: Difficulty;
-
+  difficulty: string;
   duration: string;
-
-  description: string;
-
   sections: string[];
+
+  theme: ChallengeTheme;
 }

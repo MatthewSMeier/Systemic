@@ -1,6 +1,5 @@
 import { Challenge } from "@/types/challenge";
 
-
 export const challenges: Challenge[] = [
 
   {
@@ -25,6 +24,15 @@ export const challenges: Challenge[] = [
       "Architecture",
       "Bottlenecks",
     ],
+
+    theme: {
+      primary: "#FF0000",
+      primaryHover: "#CC0000",
+      primaryLight: "rgba(255, 0, 0, 0.12)",
+      border: "rgba(255, 0, 0, 0.35)",
+      text: "#FF4D4D",
+      gradient: "from-red-500 to-red-700",
+    },
   },
 
 
@@ -50,6 +58,15 @@ export const challenges: Challenge[] = [
       "Architecture",
       "Bottlenecks",
     ],
+
+    theme: {
+      primary: "#E1306C",
+      primaryHover: "#C13584",
+      primaryLight: "rgba(225, 48, 108, 0.12)",
+      border: "rgba(225, 48, 108, 0.35)",
+      text: "#F472B6",
+      gradient: "from-pink-500 to-purple-600",
+    },
   },
 
 
@@ -75,6 +92,15 @@ export const challenges: Challenge[] = [
       "Architecture",
       "Bottlenecks",
     ],
+
+    theme: {
+      primary: "#FFFFFF",
+      primaryHover: "#D4D4D4",
+      primaryLight: "rgba(255, 255, 255, 0.10)",
+      border: "rgba(255, 255, 255, 0.25)",
+      text: "#E5E5E5",
+      gradient: "from-slate-200 to-slate-500",
+    },
   },
 
 
@@ -100,6 +126,15 @@ export const challenges: Challenge[] = [
       "Architecture",
       "Bottlenecks",
     ],
+
+    theme: {
+      primary: "#E50914",
+      primaryHover: "#B20710",
+      primaryLight: "rgba(229, 9, 20, 0.12)",
+      border: "rgba(229, 9, 20, 0.35)",
+      text: "#FF4B55",
+      gradient: "from-red-600 to-red-800",
+    },
   },
 
 ];

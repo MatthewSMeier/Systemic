@@ -1,22 +1,34 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+
+import {
+  CapacityAssumptions,
+} from "@/types/practice";
 
 
-export default function CapacityEstimator() {
+interface Props {
+
+  assumptions: CapacityAssumptions;
+
+  onChange: (
+    assumptions: CapacityAssumptions
+  ) => void;
+
+}
 
 
-  const [dailyUsers, setDailyUsers] = useState(100_000_000);
-
-  const [videosPerUser, setVideosPerUser] = useState(0.01);
-
-  const [averageVideoSize, setAverageVideoSize] = useState(200);
+export default function CapacityEstimator({
+  assumptions,
+  onChange,
+}: Props) {
 
 
   const calculations = useMemo(() => {
 
     const dailyVideos =
-      dailyUsers * videosPerUser;
+      assumptions.dailyUsers *
+      assumptions.videosPerUser;
 
 
     const videosPerSecond =
@@ -24,7 +36,10 @@ export default function CapacityEstimator() {
 
 
     const storagePerDayGB =
-      (dailyVideos * averageVideoSize) / 1_000;
+      (
+        dailyVideos *
+        assumptions.averageVideoSize
+      ) / 1_000;
 
 
     const storagePerDayTB =
@@ -32,22 +47,42 @@ export default function CapacityEstimator() {
 
 
     const averageUploadMbps =
-      (storagePerDayGB * 8 * 1_000) /
-      86_400;
+      (
+        storagePerDayGB *
+        8 *
+        1_000
+      ) / 86_400;
 
 
     return {
+
       dailyVideos,
+
       videosPerSecond,
+
       storagePerDayTB,
+
       averageUploadMbps,
+
     };
 
-  }, [
-    dailyUsers,
-    videosPerUser,
-    averageVideoSize,
-  ]);
+  }, [assumptions]);
+
+
+  function update(
+    field: keyof CapacityAssumptions,
+    value: number
+  ) {
+
+    onChange({
+
+      ...assumptions,
+
+      [field]: value,
+
+    });
+
+  }
 
 
   return (
@@ -61,7 +96,7 @@ export default function CapacityEstimator() {
     ">
 
 
-      {/* Header */}
+      {/* HEADER */}
 
       <div>
 
@@ -80,7 +115,6 @@ export default function CapacityEstimator() {
           mt-2
           text-3xl
           font-bold
-          text-white
         ">
 
           Capacity Estimation
@@ -95,16 +129,17 @@ export default function CapacityEstimator() {
           text-slate-400
         ">
 
-          Make reasonable assumptions about YouTube's
-          scale and estimate the resources your system
-          will need.
+          Make reasonable assumptions about
+          YouTube's scale and estimate the
+          resources your system will need.
 
         </p>
 
       </div>
 
 
-      {/* Assumptions */}
+
+      {/* INPUTS */}
 
       <div className="
         mt-8
@@ -115,31 +150,65 @@ export default function CapacityEstimator() {
 
 
         <InputCard
+
           label="Daily Active Users"
-          value={dailyUsers}
-          onChange={setDailyUsers}
+
+          value={
+            assumptions.dailyUsers
+          }
+
+          onChange={(value) =>
+            update(
+              "dailyUsers",
+              value
+            )
+          }
+
         />
 
 
         <InputCard
+
           label="Videos / User / Day"
-          value={videosPerUser}
-          onChange={setVideosPerUser}
+
+          value={
+            assumptions.videosPerUser
+          }
+
           step={0.001}
+
+          onChange={(value) =>
+            update(
+              "videosPerUser",
+              value
+            )
+          }
+
         />
 
 
         <InputCard
-          label="Average Video Size (MB)"
-          value={averageVideoSize}
-          onChange={setAverageVideoSize}
-        />
 
+          label="Average Video Size (MB)"
+
+          value={
+            assumptions.averageVideoSize
+          }
+
+          onChange={(value) =>
+            update(
+              "averageVideoSize",
+              value
+            )
+          }
+
+        />
 
       </div>
 
 
-      {/* Results */}
+
+      {/* RESULTS */}
 
       <div className="mt-10">
 
@@ -147,7 +216,6 @@ export default function CapacityEstimator() {
         <h3 className="
           text-lg
           font-semibold
-          text-white
         ">
 
           Estimated Scale
@@ -164,44 +232,63 @@ export default function CapacityEstimator() {
 
 
           <ResultCard
+
             label="Videos Uploaded / Day"
-            value={formatNumber(
-              calculations.dailyVideos
-            )}
+
+            value={
+              formatNumber(
+                calculations.dailyVideos
+              )
+            }
+
           />
 
 
           <ResultCard
+
             label="Uploads / Second"
-            value={formatNumber(
-              calculations.videosPerSecond
-            )}
+
+            value={
+              formatNumber(
+                calculations.videosPerSecond
+              )
+            }
+
           />
 
 
           <ResultCard
+
             label="Storage / Day"
-            value={`${formatNumber(
-              calculations.storagePerDayTB
-            )} TB`}
+
+            value={`${
+              formatNumber(
+                calculations.storagePerDayTB
+              )
+            } TB`}
+
           />
 
 
           <ResultCard
-            label="Average Upload Bandwidth"
-            value={`${formatNumber(
-              calculations.averageUploadMbps
-            )} Mbps`}
-          />
 
+            label="Average Upload Bandwidth"
+
+            value={`${
+              formatNumber(
+                calculations.averageUploadMbps
+              )
+            } Mbps`}
+
+          />
 
         </div>
-
 
       </div>
 
 
-      {/* Interview Tip */}
+
+      {/* TIP */}
 
       <div className="
         mt-8
@@ -230,10 +317,11 @@ export default function CapacityEstimator() {
           text-slate-400
         ">
 
-          You don't need exact numbers. Interviewers
-          care more about whether you can make reasonable
-          assumptions, show your calculations, and use
-          the result to drive architectural decisions.
+          You don't need exact numbers.
+          Interviewers care more about whether
+          you can make reasonable assumptions,
+          show your calculations, and use the
+          results to drive architectural decisions.
 
         </p>
 
@@ -255,7 +343,9 @@ interface InputCardProps {
 
   value: number;
 
-  onChange: (value: number) => void;
+  onChange: (
+    value: number
+  ) => void;
 
   step?: number;
 
@@ -300,7 +390,9 @@ function InputCard({
         step={step}
 
         onChange={(event) =>
-          onChange(Number(event.target.value))
+          onChange(
+            Number(event.target.value)
+          )
         }
 
         className="
@@ -369,7 +461,6 @@ function ResultCard({
         mt-2
         text-2xl
         font-bold
-        text-white
       ">
 
         {value}
@@ -385,7 +476,10 @@ function ResultCard({
 
 
 
-function formatNumber(value: number): string {
+function formatNumber(
+  value: number
+): string {
+
 
   if (value >= 1_000_000_000) {
 
