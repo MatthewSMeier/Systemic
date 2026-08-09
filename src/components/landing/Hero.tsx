@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 import GridBackground from "../ui/GridBackground";
 import Button from "../ui/Button";
@@ -118,25 +119,33 @@ export default function Hero() {
 
           <div className="mt-10 flex flex-wrap gap-4">
 
-            <Button className="flex items-center gap-2">
+            <Link href="/challenges">
 
-              Start Practicing
+  <Button className="flex items-center gap-2">
 
-              <ArrowRight size={18} />
+    Start Practicing
 
-            </Button>
+    <ArrowRight size={18} />
+
+  </Button>
+
+</Link>
 
 
-            <Button
-              variant="secondary"
-              className="flex items-center gap-2"
-            >
+            <Link href="/challenges">
 
-              <Play size={18} />
+  <Button
+    variant="secondary"
+    className="flex items-center gap-2"
+  >
 
-              View Demo
+    <Play size={18} />
 
-            </Button>
+    View Demo
+
+  </Button>
+
+</Link>
 
           </div>
 
